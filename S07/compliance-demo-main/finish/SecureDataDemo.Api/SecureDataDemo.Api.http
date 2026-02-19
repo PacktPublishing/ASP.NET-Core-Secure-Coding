@@ -1,0 +1,64 @@
+@SecureDataDemo.Api_HostAddress = http://localhost:5132
+###
+
+# Customers
+
+### Get all customers
+GET {{SecureDataDemo.Api_HostAddress}}/api/customers
+Accept: application/json
+
+###
+
+### Get customer by id
+GET {{SecureDataDemo.Api_HostAddress}}/api/customers/4
+Accept: application/json
+
+###
+
+### Create customer
+POST {{SecureDataDemo.Api_HostAddress}}/api/customers
+Content-Type: application/json
+Accept: application/json
+
+{
+  "fullName": "Alice Adams",
+  "email": "alice.adams@example.com",
+  "phoneNumber": "555-0100",
+  "nationalId": "123-45-6789",
+  "addressLine1": "123 Main St",
+  "city": "Metropolis",
+  "country": "Neverland"
+}
+
+### Orders
+
+### Get order by id
+GET {{SecureDataDemo.Api_HostAddress}}/api/orders/1
+Accept: application/json
+
+###
+
+### Create order
+POST {{SecureDataDemo.Api_HostAddress}}/api/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+  "customerId": 4,
+  "orderNumber": "ORD-1001",
+  "totalAmount": 99.95,
+  "notes": "Test order",
+  "cardHolderName": "Alice Adams",
+  "cardNumberLast4": "4242",
+  "cardToken": "tok_test_4242",
+  "billingEmail": "billing@example.com"
+}
+
+### Audit Log Verification
+
+### Verify integrity for specific Customer (ID = 4)
+GET {{SecureDataDemo.Api_HostAddress}}/api/auditlogs/verify-integrity/Customer/4
+Accept: application/json
+
+
+###
