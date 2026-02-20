@@ -1,0 +1,37 @@
+# Ignore build outputs
+bin/
+obj/
+*.user
+*.suo
+
+# Ignore database files
+*.db
+*.db-shm
+*.db-wal
+
+# Ignore uploaded files
+app_data/uploads/
+
+# Ignore IDE files
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore test results
+TestResults/
+*.trx
+*.coverage
+
+# Ignore NuGet packages
+*.nupkg
+packages/
+
+# Ignore migration snapshots (generated)
+**/Migrations/*Designer.cs
